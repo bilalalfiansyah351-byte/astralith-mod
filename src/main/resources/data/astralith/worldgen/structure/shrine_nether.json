@@ -1,0 +1,8 @@
+{
+  "type": "astralith:shrine",
+  "biomes": "#astralith:has_structure/shrine_nether",
+  "step": "underground_decoration",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none",
+  "mode": "nether"
+}

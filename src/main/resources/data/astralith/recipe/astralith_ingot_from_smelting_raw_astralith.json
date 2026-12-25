@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": "astralith:raw_astralith",
+  "result": {
+    "id": "astralith:astralith_ingot"
+  },
+  "experience": 3.0,
+  "cookingtime": 200
+}

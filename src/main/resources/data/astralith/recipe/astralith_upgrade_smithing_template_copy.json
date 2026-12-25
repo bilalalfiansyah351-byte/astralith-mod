@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "DTD",
+    "DOD",
+    "DDD"
+  ],
+  "key": {
+    "D": "minecraft:diamond",
+    "T": "astralith:astralith_upgrade_smithing_template",
+    "O": "minecraft:crying_obsidian"
+  },
+  "result": {
+    "id": "astralith:astralith_upgrade_smithing_template",
+    "count": 2
+  }
+}

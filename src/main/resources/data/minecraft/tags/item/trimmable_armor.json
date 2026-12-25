@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "astralith:astralith_helmet",
+    "astralith:astralith_chestplate",
+    "astralith:astralith_leggings",
+    "astralith:astralith_boots"
+  ]
+}

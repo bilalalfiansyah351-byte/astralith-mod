@@ -1,0 +1,64 @@
+name: build
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.9.4'
+      - name: Generate resources
+        run: |
+          mkdir -p logs
+          python3 tools/generate_resources.py 2>&1 | tee logs/generate.log
+      - name: Create Gradle wrapper
+        run: gradle wrapper --gradle-version 9.9.4 2>&1 | tee logs/wrapper.log
+      - name: compileJava
+        run: ./gradlew compileJava --console=plain 2>&1 | tee logs/compile.log
+      - name: build
+        run: ./gradlew build --console=plain 2>&1 | tee logs/build.log
+      - name: Server smoke test
+        run: python3 tools/smoke_test.py 2>&1 | tee logs/smoke.log
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: astralith-jar
+          path: build/libs/*.jar
+      - name: Publish logs and jar
+        if: always()
+        env:
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          STATUS: ${{ job.status }}
+        run: |
+          git config user.name github-actions
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          mkdir -p /tmp/out && cp logs/*.log /tmp/out/ || true
+          cp build/libs/*.jar /tmp/out/ 2>/dev/null || true
+          printf 'status=%s\ncommit=%s\nrun=%s\n' "$STATUS" "$GITHUB_SHA" "$RUN_URL" > /tmp/out/status.txt
+          if [ "$STATUS" = "success" ]; then
+            git add src/main/resources gradlew gradlew.bat gradle
+            git diff --cached --quiet || { git commit -m "Add generated resources and Gradle wrapper" && git pull --rebase origin main && git push origin HEAD:main; }
+          fi
+          git checkout --orphan ci-logs
+          git rm -rfq --cached .
+          cp /tmp/out/* .
+          git add -f *.log *.txt
+          ls *.jar >/dev/null 2>&1 && git add -f *.jar
+          git commit -qm "CI logs: $STATUS"
+          git push -f origin ci-logs

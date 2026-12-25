@@ -1,0 +1,23 @@
+{
+  "itemGroup.astralith": "Astralith",
+  "item.astralith.smithing_template.applies_to": "Netherite Equipment",
+  "item.astralith.smithing_template.ingredients": "Astralith Ingot",
+  "item.astralith.smithing_template.base_slot": "Add Netherite armor or tool",
+  "item.astralith.smithing_template.additions_slot": "Add Astralith Ingot",
+  "item.astralith.raw_astralith": "Raw Astralith",
+  "item.astralith.astralith_ingot": "Astralith Ingot",
+  "item.astralith.astralith_upgrade_smithing_template": "Astralith Upgrade Smithing Template",
+  "item.astralith.astralith_sword": "Astralith Sword",
+  "item.astralith.astralith_pickaxe": "Astralith Pickaxe",
+  "item.astralith.astralith_axe": "Astralith Axe",
+  "item.astralith.astralith_shovel": "Astralith Shovel",
+  "item.astralith.astralith_hoe": "Astralith Hoe",
+  "item.astralith.astralith_helmet": "Astralith Helmet",
+  "item.astralith.astralith_chestplate": "Astralith Chestplate",
+  "item.astralith.astralith_leggings": "Astralith Leggings",
+  "item.astralith.astralith_boots": "Astralith Boots",
+  "block.astralith.astralith_ore": "Astralith Ore",
+  "block.astralith.deepslate_astralith_ore": "Deepslate Astralith Ore",
+  "block.astralith.nether_astralith_ore": "Nether Astralith Ore",
+  "block.astralith.astralith_block": "Astralith Block"
+}

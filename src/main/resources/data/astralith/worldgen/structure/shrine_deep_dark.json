@@ -1,0 +1,8 @@
+{
+  "type": "astralith:shrine",
+  "biomes": "#astralith:has_structure/shrine_deep_dark",
+  "step": "underground_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none",
+  "mode": "deep"
+}
