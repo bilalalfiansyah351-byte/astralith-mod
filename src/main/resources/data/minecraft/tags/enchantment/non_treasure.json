@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "astralith:solar_guard",
+    "astralith:auto_smelt",
+    "astralith:vein_miner",
+    "astralith:tree_feller"
+  ]
+}

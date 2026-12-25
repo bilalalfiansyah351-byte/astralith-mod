@@ -2,7 +2,7 @@
   "type": "minecraft:smithing_transform",
   "template": "astralith:astralith_upgrade_smithing_template",
   "base": "minecraft:netherite_helmet",
-  "addition": "astralith:astralith_ingot",
+  "addition": "astralith:astrarite_ingot",
   "result": {
     "id": "astralith:astralith_helmet"
   }

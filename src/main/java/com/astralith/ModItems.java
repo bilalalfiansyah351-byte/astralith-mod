@@ -8,6 +8,7 @@ import java.util.function.Function;
 import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.Registry;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -50,6 +51,7 @@ public final class ModItems {
 
 	public static final Item RAW_ASTRALITH = register("raw_astralith", Item::new, base());
 	public static final Item ASTRALITH_INGOT = register("astralith_ingot", Item::new, base());
+	public static final Item ASTRARITE_INGOT = register("astrarite_ingot", Item::new, base().rarity(Rarity.EPIC));
 	public static final Item UPGRADE_TEMPLATE = register("astralith_upgrade_smithing_template",
 			ModItems::createTemplate, base().rarity(Rarity.EPIC));
 
@@ -79,7 +81,9 @@ public final class ModItems {
 	}
 
 	private static Item.Properties gear() {
-		return new Item.Properties().fireResistant().rarity(Rarity.EPIC);
+		// The glint override is what makes worn armor shimmer; armor layers cannot be animated.
+		return new Item.Properties().fireResistant().rarity(Rarity.EPIC)
+				.component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true);
 	}
 
 	private static Item armor(String name, ArmorType type) {

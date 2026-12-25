@@ -6,6 +6,16 @@ base {
 	archivesName = 'astralith'
 }
 
+fabricApi {
+	configureTests {
+		createSourceSet = true
+		modId = "astralith-test"
+		enableGameTests = true
+		enableClientGameTests = false
+		eula = true
+	}
+}
+
 dependencies {
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"
 	mappings loom.officialMojangMappings()

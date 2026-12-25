@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "astralith:astralith_ore",
+    "astralith:deepslate_astralith_ore",
+    "astralith:nether_astralith_ore"
+  ]
+}

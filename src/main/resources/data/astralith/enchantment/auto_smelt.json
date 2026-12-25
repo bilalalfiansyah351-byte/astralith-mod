@@ -1,0 +1,21 @@
+{
+  "description": {
+    "translate": "enchantment.astralith.auto_smelt"
+  },
+  "supported_items": "#minecraft:pickaxes",
+  "weight": 4,
+  "max_level": 1,
+  "min_cost": {
+    "base": 15,
+    "per_level_above_first": 9
+  },
+  "max_cost": {
+    "base": 61,
+    "per_level_above_first": 9
+  },
+  "anvil_cost": 4,
+  "slots": [
+    "mainhand"
+  ],
+  "exclusive_set": "minecraft:silk_touch"
+}

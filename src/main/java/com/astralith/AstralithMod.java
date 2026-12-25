@@ -18,5 +18,6 @@ public class AstralithMod implements ModInitializer {
 		ModStructures.init();
 		ModLoot.init();
 		SetBonus.init();
+		ModEnchantments.init();
 	}
 }

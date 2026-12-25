@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Generates every JSON resource and placeholder texture (standard library only)."""
-import json, random, struct, zlib
+import json
 from pathlib import Path
+import textures
+from textures import png
 
 ROOT = Path(__file__).resolve().parent.parent / "src/main/resources"
 A = ROOT / "assets/astralith"
@@ -15,17 +17,7 @@ def write(path, obj):
     path.write_text(json.dumps(obj, indent=2) + "\n")
 
 
-def png(path, w, h, pixel):
-    raw = b"".join(b"\0" + b"".join(bytes(pixel(x, y)) for x in range(w)) for y in range(h))
-    def chunk(t, d):
-        return struct.pack(">I", len(d)) + t + d + struct.pack(">I", zlib.crc32(t + d))
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_bytes(b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", w, h, 8, 6, 0, 0, 0))
-                     + chunk(b"IDAT", zlib.compress(raw, 9)) + chunk(b"IEND", b""))
-
-
 DARK, MID, GLOW, STAR, CLEAR = (22, 12, 56, 255), (74, 42, 170, 255), (150, 84, 240, 255), (130, 220, 255, 255), (0, 0, 0, 0)
-STICK = (90, 70, 60, 255)
 
 SHAPES = {
     "sword": ["..............##", ".............###", "............###.", "...........###..", "..........###...",
@@ -63,53 +55,24 @@ SHAPES = {
 }
 
 
-def item_texture(name, shape):
-    rows = SHAPES[shape]
-    rng = random.Random(name)
-    def solid(x, y):
-        return 0 <= x < 16 and 0 <= y < 16 and rows[y][x] == "#"
-    def pixel(x, y):
-        c = rows[y][x]
-        if c == "s":
-            return STICK
-        if c != "#":
-            return CLEAR
-        if not (solid(x - 1, y) and solid(x + 1, y) and solid(x, y - 1) and solid(x, y + 1)):
-            return GLOW
-        return STAR if rng.random() < 0.08 else MID
-    png(A / f"textures/item/{name}.png", 16, 16, pixel)
-
-
-def block_texture(name, base, ore):
-    rng = random.Random(name)
-    grid = [[tuple(max(0, min(255, c + rng.randint(-10, 10))) for c in base) + (255,) for _ in range(16)] for _ in range(16)]
-    if ore:
-        for cx, cy in ((3, 3), (11, 4), (6, 9), (12, 12), (2, 13)):
-            for dx, dy, col in ((0, 0, STAR), (1, 0, GLOW), (0, 1, GLOW), (1, 1, MID), (-1, 0, MID), (0, -1, MID)):
-                grid[(cy + dy) % 16][(cx + dx) % 16] = col
-    else:
-        for y in range(16):
-            for x in range(16):
-                edge = x in (0, 15) or y in (0, 15)
-                grid[y][x] = GLOW if edge else (STAR if rng.random() < 0.05 else (DARK if (x + y) % 5 == 0 else MID))
-    png(A / f"textures/block/{name}.png", 16, 16, lambda x, y: grid[y][x])
-
-
 TOOLS = ["sword", "pickaxe", "axe", "shovel", "hoe"]
 ARMOR = ["helmet", "chestplate", "leggings", "boots"]
-ITEMS = {"raw_astralith": "raw", "astralith_ingot": "ingot", "astralith_upgrade_smithing_template": "template",
+ITEMS = {"raw_astralith": "raw", "astralith_ingot": "ingot", "astralith_upgrade_smithing_template": "template", "astrarite_ingot": "ingot",
          **{f"astralith_{n}": n for n in TOOLS + ARMOR}}
 ORES = {"astralith_ore": (125, 125, 125), "deepslate_astralith_ore": (72, 72, 78), "nether_astralith_ore": (105, 36, 36)}
 BLOCKS = list(ORES) + ["astralith_block"]
 
 # Models, item definitions, blockstates, textures
 for name, shape in ITEMS.items():
-    item_texture(name, shape)
+    textures.item(A / f"textures/item/{name}.png", SHAPES[shape], name, accent=name == "astrarite_ingot")
     parent = "minecraft:item/handheld" if shape in TOOLS else "minecraft:item/generated"
     write(A / f"models/item/{name}.json", {"parent": parent, "textures": {"layer0": f"{M}item/{name}"}})
     write(A / f"items/{name}.json", {"model": {"type": "minecraft:model", "model": f"{M}item/{name}"}})
 for name in BLOCKS:
-    block_texture(name, ORES.get(name, (0, 0, 0)), name in ORES)
+    if name in ORES:
+        textures.ore(A / f"textures/block/{name}.png", ORES[name], name)
+    else:
+        textures.block(A / f"textures/block/{name}.png", name)
     write(A / f"models/block/{name}.json", {"parent": "minecraft:block/cube_all", "textures": {"all": f"{M}block/{name}"}})
     write(A / f"blockstates/{name}.json", {"variants": {"": {"model": f"{M}block/{name}"}}})
     write(A / f"items/{name}.json", {"model": {"type": "minecraft:model", "model": f"{M}block/{name}"}})
@@ -117,21 +80,27 @@ for name in BLOCKS:
 # Worn armor
 write(A / "equipment/astralith.json", {"layers": {k: [{"texture": M + "astralith"}] for k in ("humanoid", "humanoid_leggings")}})
 for layer in ("humanoid", "humanoid_leggings"):
-    rng = random.Random(layer)
-    png(A / f"textures/entity/equipment/{layer}/astralith.png", 64, 32,
-        lambda x, y: STAR if rng.random() < 0.03 else (GLOW if x % 8 == 0 or y % 8 == 0 else MID))
-png(A / "icon.png", 64, 64, lambda x, y: GLOW if abs(x - 32) + abs(y - 32) < 24 else DARK)
+    textures.armor_layer(A / f"textures/entity/equipment/{layer}/astralith.png", layer == "humanoid_leggings")
+png(A / "icon.png", 64, 64, lambda x, y: textures.rgba(textures.HIGH if abs(x - 32) + abs(y - 32) < 24 else textures.OUT))
 
 # Language
 lang = {"itemGroup.astralith": "Astralith",
         "item.astralith.smithing_template.applies_to": "Netherite Equipment",
-        "item.astralith.smithing_template.ingredients": "Astralith Ingot",
+        "item.astralith.smithing_template.ingredients": "Astrarite Ingot",
         "item.astralith.smithing_template.base_slot": "Add Netherite armor or tool",
-        "item.astralith.smithing_template.additions_slot": "Add Astralith Ingot"}
+        "item.astralith.smithing_template.additions_slot": "Add Astrarite Ingot",
+        "enchantment.astralith.solar_guard": "Solar Guard",
+        "enchantment.astralith.auto_smelt": "Auto Smelt",
+        "enchantment.astralith.vein_miner": "Vein Miner",
+        "enchantment.astralith.tree_feller": "Tree Feller"}
 for name in ITEMS:
     lang[f"item.astralith.{name}"] = name.replace("_", " ").title()
 for name in BLOCKS:
     lang[f"block.astralith.{name}"] = name.replace("_", " ").title()
+# Gear is shown as Astrarite; registry IDs stay astralith_* so existing worlds keep their items.
+for name in TOOLS + ARMOR:
+    lang[f"item.astralith.astralith_{name}"] = "Astrarite " + name.title()
+lang["item.astralith.astralith_upgrade_smithing_template"] = "Astrarite Upgrade Smithing Template"
 write(A / "lang/en_us.json", lang)
 
 
@@ -148,8 +117,10 @@ def shaped(name, pattern, key, result, count=1):
 shaped("astralith_block", ["###", "###", "###"], {"#": M + "astralith_ingot"}, M + "astralith_block")
 recipe("astralith_ingot_from_block", {"type": "minecraft:crafting_shapeless", "category": "misc",
        "ingredients": [M + "astralith_block"], "result": {"id": M + "astralith_ingot", "count": 9}})
+recipe("astrarite_ingot", {"type": "minecraft:crafting_shapeless", "category": "misc",
+       "ingredients": ["minecraft:netherite_ingot", M + "astralith_ingot"], "result": {"id": M + "astrarite_ingot"}})
 shaped("astralith_upgrade_smithing_template", ["DAD", "DND", "DDD"],
-       {"D": "minecraft:diamond", "A": M + "astralith_ingot", "N": "minecraft:netherite_upgrade_smithing_template"},
+       {"D": "minecraft:diamond", "A": M + "astrarite_ingot", "N": "minecraft:netherite_upgrade_smithing_template"},
        M + "astralith_upgrade_smithing_template")
 shaped("astralith_upgrade_smithing_template_copy", ["DTD", "DOD", "DDD"],
        {"D": "minecraft:diamond", "T": M + "astralith_upgrade_smithing_template", "O": "minecraft:crying_obsidian"},
@@ -161,7 +132,7 @@ for source in ["raw_astralith"] + list(ORES):
 for gear in TOOLS + ARMOR:
     recipe(f"astralith_{gear}_smithing", {"type": "minecraft:smithing_transform",
            "template": M + "astralith_upgrade_smithing_template", "base": f"minecraft:netherite_{gear}",
-           "addition": M + "astralith_ingot", "result": {"id": f"{M}astralith_{gear}"}})
+           "addition": M + "astrarite_ingot", "result": {"id": f"{M}astralith_{gear}"}})
 
 # Block loot
 silk = {"condition": "minecraft:match_tool", "predicate": {"predicates": {"minecraft:enchantments": [
@@ -201,13 +172,30 @@ for tier in ("wooden", "stone", "copper", "iron", "gold", "diamond"):
     tag(MC / f"tags/block/incorrect_for_{tier}_tool.json", ids(BLOCKS))
 tag(MC / "tags/block/beacon_base_blocks.json", [M + "astralith_block"])
 tag(D / "tags/block/incorrect_for_astralith_tool.json", [])
-tag(D / "tags/item/astralith_repair.json", [M + "astralith_ingot"])
+tag(D / "tags/item/astralith_repair.json", [M + "astrarite_ingot"])
 for tag_name, gear in (("swords", "sword"), ("pickaxes", "pickaxe"), ("axes", "axe"), ("shovels", "shovel"),
                        ("hoes", "hoe"), ("head_armor", "helmet"), ("chest_armor", "chestplate"),
                        ("leg_armor", "leggings"), ("foot_armor", "boots")):
     tag(MC / f"tags/item/{tag_name}.json", [f"{M}astralith_{gear}"])
 tag(MC / "tags/item/trimmable_armor.json", ids(f"astralith_{n}" for n in ARMOR))
 
+
+# Enchantments
+def enchantment(name, items, max_level, slots, **extra):
+    write(D / f"enchantment/{name}.json", {
+        "description": {"translate": f"enchantment.astralith.{name}"}, "supported_items": items,
+        "weight": 4, "max_level": max_level, "min_cost": {"base": 15, "per_level_above_first": 9},
+        "max_cost": {"base": 61, "per_level_above_first": 9}, "anvil_cost": 4, "slots": slots, **extra})
+
+
+enchantment("solar_guard", "#minecraft:enchantable/armor", 3, ["armor"], effects={"minecraft:post_attack": [{
+    "enchanted": "victim", "affected": "attacker", "effect": {"type": "minecraft:ignite",
+    "duration": {"type": "minecraft:linear", "base": 4, "per_level_above_first": 2}}}]})
+enchantment("auto_smelt", "#minecraft:pickaxes", 1, ["mainhand"], exclusive_set="minecraft:silk_touch")
+enchantment("vein_miner", "#minecraft:pickaxes", 1, ["mainhand"])
+enchantment("tree_feller", "#minecraft:axes", 1, ["mainhand"])
+tag(MC / "tags/enchantment/non_treasure.json", ids(["solar_guard", "auto_smelt", "vein_miner", "tree_feller"]))
+tag(ROOT / "data/c/tags/block/ores.json", ids(ORES))
 
 # Ore worldgen
 def target(kind, name, block):
