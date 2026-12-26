@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "astralith:torn_page_1",
+    "astralith:torn_page_2",
+    "astralith:torn_page_3"
+  ],
+  "result": {
+    "id": "astralith:restored_page"
+  }
+}

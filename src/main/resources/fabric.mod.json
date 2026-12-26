@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "astralith",
   "version": "${version}",
-  "name": "Astralith",
+  "name": "Astralith: Cosmoforge",
   "description": "An end-game tier far beyond Netherite.",
   "license": "All-Rights-Reserved",
   "icon": "assets/astralith/icon.png",

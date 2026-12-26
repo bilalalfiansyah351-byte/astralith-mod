@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": "astralith:obsidrite_ingot"
+  },
+  "result": {
+    "id": "astralith:obsidrite_block",
+    "count": 1
+  }
+}

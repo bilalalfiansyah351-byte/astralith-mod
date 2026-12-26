@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": "astralith:solarite_ore",
+  "result": {
+    "id": "astralith:solarite_ingot"
+  },
+  "experience": 3.0,
+  "cookingtime": 200
+}

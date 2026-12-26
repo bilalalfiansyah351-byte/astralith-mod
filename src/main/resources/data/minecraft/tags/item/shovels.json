@@ -1,6 +1,12 @@
 {
   "replace": false,
   "values": [
-    "astralith:astralith_shovel"
+    "astralith:astralith_shovel",
+    "astralith:nebula_shovel",
+    "astralith:inferno_shovel",
+    "astralith:void_shovel",
+    "astralith:celestial_shovel",
+    "astralith:singularity_shovel",
+    "astralith:omnium_shovel"
   ]
 }

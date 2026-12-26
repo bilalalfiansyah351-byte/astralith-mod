@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": "astralith:omnium_upgrade_smithing_template",
+  "base": "astralith:singularity_pickaxe",
+  "addition": "astralith:omnium_ingot",
+  "result": {
+    "id": "astralith:omnium_pickaxe"
+  }
+}

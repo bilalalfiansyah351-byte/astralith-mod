@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "astralith:zephyrite_block"
+  ],
+  "result": {
+    "id": "astralith:zephyrite_ingot",
+    "count": 9
+  }
+}

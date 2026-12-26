@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": "astralith:void_ingot"
+  },
+  "result": {
+    "id": "astralith:void_block",
+    "count": 1
+  }
+}

@@ -2,6 +2,7 @@ package com.astralith;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceKey;
@@ -23,20 +24,25 @@ public class ShrinePiece extends StructurePiece {
 
 	private final boolean nether;
 
-	public ShrinePiece(int x, int y, int z, boolean nether) {
+	private final String oreName;
+
+	public ShrinePiece(int x, int y, int z, boolean nether, String oreName) {
 		super(ModStructures.SHRINE_PIECE, 0, new BoundingBox(x, y, z, x + 8, y + 6, z + 8));
 		this.nether = nether;
+		this.oreName = oreName;
 		setOrientation(Direction.SOUTH);
 	}
 
 	public ShrinePiece(CompoundTag tag) {
 		super(ModStructures.SHRINE_PIECE, tag);
 		this.nether = tag.getBooleanOr("Nether", false);
+		this.oreName = tag.getStringOr("Ore", "");
 	}
 
 	@Override
 	protected void addAdditionalSaveData(StructurePieceSerializationContext context, CompoundTag tag) {
 		tag.putBoolean("Nether", nether);
+		tag.putString("Ore", oreName);
 	}
 
 	@Override
@@ -47,6 +53,9 @@ public class ShrinePiece extends StructurePiece {
 				.defaultBlockState();
 		BlockState ore = (nether ? ModBlocks.NETHER_ASTRALITH_ORE : ModBlocks.DEEPSLATE_ASTRALITH_ORE)
 				.defaultBlockState();
+		if (!oreName.isEmpty()) {
+			ore = BuiltInRegistries.BLOCK.getValue(AstralithMod.id(oreName)).defaultBlockState();
+		}
 		BlockState air = Blocks.AIR.defaultBlockState();
 
 		generateBox(level, box, 0, 0, 0, 8, 0, 8, floor, floor, false);
@@ -66,6 +75,10 @@ public class ShrinePiece extends StructurePiece {
 		placeBlock(level, ore, 1, 0, 4, box);
 		placeBlock(level, ore, 7, 0, 4, box);
 		placeBlock(level, Blocks.AMETHYST_BLOCK.defaultBlockState(), 4, 0, 4, box);
+		if (!oreName.isEmpty()) {
+			// Ore structures are the only source of their metal, so they hold a full cluster.
+			generateBox(level, box, 3, 0, 3, 5, 0, 5, ore, ore, false);
+		}
 		createChest(level, box, random, 4, 2, 4, LOOT);
 	}
 }

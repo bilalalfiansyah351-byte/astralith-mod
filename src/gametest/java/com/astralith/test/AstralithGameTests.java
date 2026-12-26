@@ -1,7 +1,9 @@
 package com.astralith.test;
 
 import com.astralith.ModEnchantments;
+import com.astralith.AstralithMod;
 import com.astralith.ModItems;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.fabricmc.fabric.api.entity.FakePlayer;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.core.BlockPos;
@@ -109,5 +111,70 @@ public class AstralithGameTests {
 				helper.succeed();
 			});
 		});
+	}
+
+	@GameTest
+	public void cosmicRecipesAndOresLoaded(GameTestHelper helper) {
+		var recipes = helper.getLevel().getServer().getRecipeManager().getRecipes();
+		for (String name : new String[] {"nebula_ingot", "singularity_ingot", "omnium_ingot", "restored_page",
+				"omnium_bow_smithing", "omnium_boots_smithing", "lunarite_block"}) {
+			check(helper, recipes.stream().anyMatch(r -> r.id().identifier().getPath().equals(name)), "recipe " + name);
+		}
+		ItemStack nebula = item("nebula_pickaxe");
+		ItemStack singularity = item("singularity_pickaxe");
+		var obsidrite = block("obsidrite_ore").defaultBlockState();
+		var eclipsium = block("eclipsium_ore").defaultBlockState();
+		check(helper, nebula.isCorrectToolForDrops(obsidrite), "nebula mines tier 2");
+		check(helper, !new ItemStack(Items.NETHERITE_PICKAXE).isCorrectToolForDrops(obsidrite), "netherite blocked");
+		check(helper, !nebula.isCorrectToolForDrops(eclipsium), "nebula blocked from tier 5");
+		check(helper, singularity.isCorrectToolForDrops(eclipsium), "singularity mines tier 5");
+		helper.succeed();
+	}
+
+	@GameTest
+	public void singularityPickaxeMinesThreeByThree(GameTestHelper helper) {
+		for (int x = 0; x <= 2; x++) {
+			for (int y = 1; y <= 3; y++) {
+				helper.setBlock(new BlockPos(x, y, 1), Blocks.STONE);
+			}
+		}
+		ServerPlayer player = miner(helper, item("singularity_pickaxe").getItem());
+		// Look horizontally along Z so the mined square is the X/Y plane.
+		player.setYRot(helper.getTestRotation().rotate(net.minecraft.core.Direction.NORTH).toYRot());
+		player.setXRot(0.0F);
+		player.gameMode.destroyBlock(helper.absolutePos(new BlockPos(1, 2, 1)));
+		helper.assertBlockPresent(Blocks.AIR, new BlockPos(0, 1, 1));
+		helper.assertBlockPresent(Blocks.AIR, new BlockPos(2, 3, 1));
+		helper.succeed();
+	}
+
+	@GameTest(maxTicks = 100)
+	public void omniumSetIsUnbreakableAndFlies(GameTestHelper helper) {
+		ServerPlayer player = helper.makeMockServerPlayerInLevel();
+		player.setGameMode(GameType.SURVIVAL);
+		player.setItemSlot(EquipmentSlot.HEAD, item("omnium_helmet"));
+		player.setItemSlot(EquipmentSlot.CHEST, item("omnium_chestplate"));
+		player.setItemSlot(EquipmentSlot.LEGS, item("omnium_leggings"));
+		player.setItemSlot(EquipmentSlot.FEET, item("omnium_boots"));
+		check(helper, !item("omnium_chestplate").isDamageableItem(), "unbreakable");
+		helper.runAfterDelay(30, () -> {
+			check(helper, player.getMaxHealth() == 120.0F, "max health " + player.getMaxHealth());
+			check(helper, player.getAbilities().mayfly, "can fly");
+			player.setItemSlot(EquipmentSlot.FEET, item("nebula_boots"));
+			helper.runAfterDelay(30, () -> {
+				check(helper, player.getMaxHealth() == 44.0F, "mixed set uses lowest tier " + player.getMaxHealth());
+				check(helper, !player.getAbilities().mayfly, "flight removed");
+				helper.getLevel().getServer().getPlayerList().remove(player);
+				helper.succeed();
+			});
+		});
+	}
+
+	private static ItemStack item(String name) {
+		return new ItemStack(BuiltInRegistries.ITEM.getValue(AstralithMod.id(name)));
+	}
+
+	private static net.minecraft.world.level.block.Block block(String name) {
+		return BuiltInRegistries.BLOCK.getValue(AstralithMod.id(name));
 	}
 }

@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "astralith:voidium_ore",
+    "astralith:gravitite_ore",
+    "astralith:chronite_ore",
+    "astralith:phantomite_ore"
+  ]
+}

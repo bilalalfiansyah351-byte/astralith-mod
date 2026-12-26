@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": "astralith:zephyrite_ingot"
+  },
+  "result": {
+    "id": "astralith:zephyrite_block",
+    "count": 1
+  }
+}

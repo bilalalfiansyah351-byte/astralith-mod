@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "astralith:novaite_block"
+  ],
+  "result": {
+    "id": "astralith:novaite_ingot",
+    "count": 9
+  }
+}

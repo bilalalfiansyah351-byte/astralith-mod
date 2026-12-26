@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": "astralith:raw_verdantium",
+  "result": {
+    "id": "astralith:verdantium_ingot"
+  },
+  "experience": 3.0,
+  "cookingtime": 200
+}

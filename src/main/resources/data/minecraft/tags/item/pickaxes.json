@@ -1,6 +1,12 @@
 {
   "replace": false,
   "values": [
-    "astralith:astralith_pickaxe"
+    "astralith:astralith_pickaxe",
+    "astralith:nebula_pickaxe",
+    "astralith:inferno_pickaxe",
+    "astralith:void_pickaxe",
+    "astralith:celestial_pickaxe",
+    "astralith:singularity_pickaxe",
+    "astralith:omnium_pickaxe"
   ]
 }

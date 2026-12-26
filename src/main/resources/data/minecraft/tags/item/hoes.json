@@ -1,6 +1,12 @@
 {
   "replace": false,
   "values": [
-    "astralith:astralith_hoe"
+    "astralith:astralith_hoe",
+    "astralith:nebula_hoe",
+    "astralith:inferno_hoe",
+    "astralith:void_hoe",
+    "astralith:celestial_hoe",
+    "astralith:singularity_hoe",
+    "astralith:omnium_hoe"
   ]
 }

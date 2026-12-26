@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "astralith:voidium_ingot",
+    "astralith:gravitite_ingot",
+    "astralith:chronite_ingot",
+    "astralith:phantomite_ingot"
+  ],
+  "result": {
+    "id": "astralith:void_ingot"
+  }
+}

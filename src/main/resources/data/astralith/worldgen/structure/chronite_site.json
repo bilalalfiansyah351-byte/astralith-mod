@@ -1,0 +1,9 @@
+{
+  "type": "astralith:shrine",
+  "biomes": "#astralith:has_structure/chronite",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none",
+  "mode": "end",
+  "ore": "chronite_ore"
+}

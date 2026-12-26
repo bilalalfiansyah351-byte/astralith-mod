@@ -1,6 +1,12 @@
 {
   "replace": false,
   "values": [
-    "astralith:astralith_leggings"
+    "astralith:astralith_leggings",
+    "astralith:nebula_leggings",
+    "astralith:inferno_leggings",
+    "astralith:void_leggings",
+    "astralith:celestial_leggings",
+    "astralith:singularity_leggings",
+    "astralith:omnium_leggings"
   ]
 }

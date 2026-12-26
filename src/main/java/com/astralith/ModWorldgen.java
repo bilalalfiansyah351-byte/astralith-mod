@@ -16,6 +16,15 @@ public final class ModWorldgen {
 				Biomes.NETHER_WASTES, Biomes.SOUL_SAND_VALLEY, Biomes.BASALT_DELTAS));
 		add("ore_astralith_nether_sparse", BiomeSelectors.includeByKey(
 				Biomes.CRIMSON_FOREST, Biomes.WARPED_FOREST));
+		for (String ore : new String[] {"lunarite", "zephyrite", "verdantium", "cryonite", "fortunite"}) {
+			add("ore_" + ore, BiomeSelectors.foundInOverworld());
+		}
+		for (String ore : new String[] {"pyronite", "voltite", "quasarite"}) {
+			add("ore_" + ore, BiomeSelectors.foundInTheNether());
+		}
+		for (String ore : new String[] {"voidium", "gravitite", "novaite"}) {
+			add("ore_" + ore, BiomeSelectors.foundInTheEnd());
+		}
 	}
 
 	private static void add(String name,

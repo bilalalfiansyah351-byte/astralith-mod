@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": "astralith:quasarite_ore",
+  "result": {
+    "id": "astralith:quasarite_ingot"
+  },
+  "experience": 3.0,
+  "cookingtime": 200
+}

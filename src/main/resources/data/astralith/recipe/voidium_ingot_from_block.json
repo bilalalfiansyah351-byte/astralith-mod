@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "astralith:voidium_block"
+  ],
+  "result": {
+    "id": "astralith:voidium_ingot",
+    "count": 9
+  }
+}

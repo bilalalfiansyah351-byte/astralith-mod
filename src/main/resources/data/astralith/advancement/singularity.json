@@ -1,0 +1,23 @@
+{
+  "display": {
+    "icon": {
+      "id": "astralith:singularity_ingot"
+    },
+    "title": "Singularity",
+    "description": "Buat Singularity Ingot",
+    "frame": "task"
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "astralith:singularity_ingot"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "astralith:celestial"
+}

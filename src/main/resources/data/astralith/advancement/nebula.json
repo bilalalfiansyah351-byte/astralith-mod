@@ -1,0 +1,23 @@
+{
+  "display": {
+    "icon": {
+      "id": "astralith:nebula_ingot"
+    },
+    "title": "Nebula",
+    "description": "Buat Nebula Ingot",
+    "frame": "task"
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "astralith:nebula_ingot"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "astralith:root"
+}

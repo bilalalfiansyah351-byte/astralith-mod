@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "astralith:omnium_block"
+  ],
+  "result": {
+    "id": "astralith:omnium_ingot",
+    "count": 9
+  }
+}

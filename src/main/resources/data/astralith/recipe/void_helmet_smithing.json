@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": "astralith:astralith_upgrade_smithing_template",
+  "base": "astralith:inferno_helmet",
+  "addition": "astralith:void_ingot",
+  "result": {
+    "id": "astralith:void_helmet"
+  }
+}

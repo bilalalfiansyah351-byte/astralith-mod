@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "#astralith:needs_tier_2",
+    "#astralith:needs_tier_3",
+    "#astralith:needs_tier_4",
+    "#astralith:needs_tier_5"
+  ]
+}

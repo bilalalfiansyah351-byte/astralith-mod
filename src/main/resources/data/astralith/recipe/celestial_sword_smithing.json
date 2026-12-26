@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": "astralith:astralith_upgrade_smithing_template",
+  "base": "astralith:void_sword",
+  "addition": "astralith:celestial_ingot",
+  "result": {
+    "id": "astralith:celestial_sword"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "ingredient": "astralith:raw_obsidrite",
+  "result": {
+    "id": "astralith:obsidrite_ingot"
+  },
+  "experience": 3.0,
+  "cookingtime": 100
+}

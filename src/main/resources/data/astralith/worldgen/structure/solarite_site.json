@@ -1,0 +1,9 @@
+{
+  "type": "astralith:shrine",
+  "biomes": "#astralith:has_structure/solarite",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none",
+  "mode": "surface",
+  "ore": "solarite_ore"
+}

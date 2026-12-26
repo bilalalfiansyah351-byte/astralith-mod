@@ -1,0 +1,23 @@
+{
+  "display": {
+    "icon": {
+      "id": "astralith:inferno_ingot"
+    },
+    "title": "Inferno",
+    "description": "Buat Inferno Ingot",
+    "frame": "task"
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "astralith:inferno_ingot"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "astralith:nebula"
+}

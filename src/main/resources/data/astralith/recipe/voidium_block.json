@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": "astralith:voidium_ingot"
+  },
+  "result": {
+    "id": "astralith:voidium_block",
+    "count": 1
+  }
+}

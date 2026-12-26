@@ -29,7 +29,7 @@ public final class ModBlocks {
 				.requiresCorrectToolForDrops().sound(sound).lightLevel(s -> 4);
 	}
 
-	private static Block register(String name, Function<BlockBehaviour.Properties, Block> factory,
+	static Block register(String name, Function<BlockBehaviour.Properties, Block> factory,
 			BlockBehaviour.Properties properties) {
 		ResourceKey<Block> key = ResourceKey.create(Registries.BLOCK, AstralithMod.id(name));
 		return Registry.register(BuiltInRegistries.BLOCK, key, factory.apply(properties.setId(key)));

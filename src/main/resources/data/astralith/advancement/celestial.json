@@ -1,0 +1,23 @@
+{
+  "display": {
+    "icon": {
+      "id": "astralith:celestial_ingot"
+    },
+    "title": "Celestial",
+    "description": "Buat Celestial Ingot",
+    "frame": "task"
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "astralith:celestial_ingot"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "astralith:void"
+}

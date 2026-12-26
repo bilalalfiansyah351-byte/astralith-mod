@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "astralith:verdantium_ingot",
+    "astralith:cryonite_ingot",
+    "astralith:aetherium_ingot",
+    "astralith:fortunite_ingot"
+  ],
+  "result": {
+    "id": "astralith:celestial_ingot"
+  }
+}

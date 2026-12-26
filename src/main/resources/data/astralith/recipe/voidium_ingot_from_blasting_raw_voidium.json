@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "ingredient": "astralith:raw_voidium",
+  "result": {
+    "id": "astralith:voidium_ingot"
+  },
+  "experience": 3.0,
+  "cookingtime": 100
+}

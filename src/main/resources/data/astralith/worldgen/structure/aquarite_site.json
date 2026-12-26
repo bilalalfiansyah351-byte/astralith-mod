@@ -1,0 +1,9 @@
+{
+  "type": "astralith:shrine",
+  "biomes": "#astralith:has_structure/aquarite",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none",
+  "mode": "ocean",
+  "ore": "aquarite_ore"
+}

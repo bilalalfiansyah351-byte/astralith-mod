@@ -1,6 +1,12 @@
 {
   "replace": false,
   "values": [
-    "astralith:astralith_chestplate"
+    "astralith:astralith_chestplate",
+    "astralith:nebula_chestplate",
+    "astralith:inferno_chestplate",
+    "astralith:void_chestplate",
+    "astralith:celestial_chestplate",
+    "astralith:singularity_chestplate",
+    "astralith:omnium_chestplate"
   ]
 }

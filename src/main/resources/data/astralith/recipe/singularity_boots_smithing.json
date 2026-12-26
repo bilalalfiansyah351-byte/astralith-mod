@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": "astralith:astralith_upgrade_smithing_template",
+  "base": "astralith:celestial_boots",
+  "addition": "astralith:singularity_ingot",
+  "result": {
+    "id": "astralith:singularity_boots"
+  }
+}

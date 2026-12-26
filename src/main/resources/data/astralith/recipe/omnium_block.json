@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": "astralith:omnium_ingot"
+  },
+  "result": {
+    "id": "astralith:omnium_block",
+    "count": 1
+  }
+}

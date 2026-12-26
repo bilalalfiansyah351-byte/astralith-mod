@@ -1,0 +1,9 @@
+{
+  "type": "astralith:shrine",
+  "biomes": "#astralith:has_structure/bloodstone",
+  "step": "underground_decoration",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none",
+  "mode": "nether",
+  "ore": "bloodstone_ore"
+}

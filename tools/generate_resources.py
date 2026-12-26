@@ -244,9 +244,11 @@ for name, biomes, mode, step, adapt, spacing, sep, salt in (
         "placement": {"type": "minecraft:random_spread", "spacing": spacing, "separation": sep, "salt": salt}})
 
 write(ROOT / "fabric.mod.json", {
-    "schemaVersion": 1, "id": "astralith", "version": "${version}", "name": "Astralith",
+    "schemaVersion": 1, "id": "astralith", "version": "${version}", "name": "Astralith: Cosmoforge",
     "description": "An end-game tier far beyond Netherite.", "license": "All-Rights-Reserved",
     "icon": "assets/astralith/icon.png", "environment": "*",
     "entrypoints": {"main": ["com.astralith.AstralithMod"]},
     "depends": {"fabricloader": ">=0.18.0", "minecraft": "~1.21.11", "java": ">=21", "fabric-api": "*"}})
+import cosmos
+cosmos.generate(globals())
 print("generated", sum(1 for p in ROOT.rglob("*") if p.is_file()), "files")

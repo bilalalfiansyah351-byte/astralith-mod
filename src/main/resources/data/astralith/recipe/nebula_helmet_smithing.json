@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": "astralith:astralith_upgrade_smithing_template",
+  "base": "astralith:astralith_helmet",
+  "addition": "astralith:nebula_ingot",
+  "result": {
+    "id": "astralith:nebula_helmet"
+  }
+}

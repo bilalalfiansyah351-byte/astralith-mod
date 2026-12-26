@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "astralith:singularity"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "astralith:singularity"
+      }
+    ]
+  }
+}

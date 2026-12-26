@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": "astralith:verdantium_ingot"
+  },
+  "result": {
+    "id": "astralith:verdantium_block",
+    "count": 1
+  }
+}

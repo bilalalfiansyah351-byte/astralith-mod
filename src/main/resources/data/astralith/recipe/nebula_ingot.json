@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "astralith:lunarite_ingot",
+    "astralith:solarite_ingot",
+    "astralith:zephyrite_ingot",
+    "astralith:aquarite_ingot"
+  ],
+  "result": {
+    "id": "astralith:nebula_ingot"
+  }
+}

@@ -10,6 +10,10 @@ import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
 import net.fabricmc.fabric.api.loot.v3.LootTableEvents;
 import net.fabricmc.fabric.api.tag.convention.v2.ConventionalBlockTags;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.world.item.enchantment.Enchantments;
+import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
@@ -48,26 +52,57 @@ public final class ModEnchantments {
 				return;
 			}
 			ItemStack tool = player.getMainHandItem();
-			if (has(tool, VEIN_MINER) && state.is(ConventionalBlockTags.ORES)) {
+			int tier = Cosmos.tier(tool);
+			int radius = CosmicDiggerItem.radius(tool);
+			boolean ore = state.is(ConventionalBlockTags.ORES);
+			if (tier >= 4 && state.getBlock() instanceof CropBlock crop && crop.isMaxAge(state)) {
+				level.setBlockAndUpdate(pos, crop.getStateForAge(0));
+			} else if ((has(tool, VEIN_MINER) || (tier >= 3 && tool.is(ItemTags.PICKAXES))) && ore) {
 				breakAll(serverPlayer, connected((ServerLevel) level, pos, state, VEIN_LIMIT));
-			} else if (has(tool, TREE_FELLER) && state.is(BlockTags.LOGS)) {
+			} else if ((has(tool, TREE_FELLER) || (tier >= 2 && tool.is(ItemTags.AXES))) && state.is(BlockTags.LOGS)) {
 				List<BlockPos> logs = connected((ServerLevel) level, pos, state, TREE_LIMIT);
 				// Only natural trees: a log house has no non-persistent leaves next to it.
 				if (isTree((ServerLevel) level, pos, logs)) {
 					breakAll(serverPlayer, logs);
 				}
+			} else if (radius > 0 && tool.isCorrectToolForDrops(state)) {
+				breakAll(serverPlayer, area(serverPlayer, (ServerLevel) level, pos, radius, tool));
 			}
 		});
 
 		LootTableEvents.MODIFY_DROPS.register((table, context, drops) -> {
 			ItemStack tool = context.getOptionalParameter(LootContextParams.TOOL);
 			if (tool == null || context.getOptionalParameter(LootContextParams.BLOCK_STATE) == null
-					|| !has(tool, AUTO_SMELT)) {
+					|| !(has(tool, AUTO_SMELT) || (Cosmos.tier(tool) >= 1 && tool.is(ItemTags.PICKAXES)
+							&& !hasSilkTouch(tool)))) {
 				return;
 			}
 			ServerLevel level = context.getLevel();
 			drops.replaceAll(stack -> smelt(level, stack));
 		});
+	}
+
+	private static boolean hasSilkTouch(ItemStack stack) {
+		return stack.getEnchantments().keySet().stream().anyMatch(holder -> holder.is(Enchantments.SILK_TOUCH));
+	}
+
+	/** A square facing the player, limited to blocks the tool is meant for. */
+	private static List<BlockPos> area(ServerPlayer player, ServerLevel level, BlockPos origin, int radius, ItemStack tool) {
+		boolean vertical = Math.abs(player.getXRot()) > 45;
+		boolean alongX = player.getDirection().getAxis() == Direction.Axis.X;
+		List<BlockPos> found = new ArrayList<>();
+		for (int a = -radius; a <= radius; a++) {
+			for (int b = -radius; b <= radius; b++) {
+				BlockPos next = vertical ? origin.offset(a, 0, b)
+						: alongX ? origin.offset(0, b, a) : origin.offset(a, b, 0);
+				BlockState state = level.getBlockState(next);
+				if (!next.equals(origin) && !state.isAir() && state.getDestroySpeed(level, next) >= 0
+						&& level.getBlockEntity(next) == null && tool.isCorrectToolForDrops(state)) {
+					found.add(next);
+				}
+			}
+		}
+		return found;
 	}
 
 	private static ItemStack smelt(ServerLevel level, ItemStack stack) {

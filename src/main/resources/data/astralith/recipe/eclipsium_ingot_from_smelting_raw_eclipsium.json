@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": "astralith:raw_eclipsium",
+  "result": {
+    "id": "astralith:eclipsium_ingot"
+  },
+  "experience": 3.0,
+  "cookingtime": 200
+}

@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": "astralith:aetherium_ore",
+  "result": {
+    "id": "astralith:aetherium_ingot"
+  },
+  "experience": 3.0,
+  "cookingtime": 200
+}

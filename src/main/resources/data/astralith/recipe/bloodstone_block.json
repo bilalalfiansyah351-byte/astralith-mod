@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": "astralith:bloodstone_ingot"
+  },
+  "result": {
+    "id": "astralith:bloodstone_block",
+    "count": 1
+  }
+}

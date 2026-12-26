@@ -1,6 +1,12 @@
 {
   "replace": false,
   "values": [
-    "astralith:astralith_boots"
+    "astralith:astralith_boots",
+    "astralith:nebula_boots",
+    "astralith:inferno_boots",
+    "astralith:void_boots",
+    "astralith:celestial_boots",
+    "astralith:singularity_boots",
+    "astralith:omnium_boots"
   ]
 }

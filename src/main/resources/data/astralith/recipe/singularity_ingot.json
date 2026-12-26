@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "astralith:novaite_ingot",
+    "astralith:quasarite_ingot",
+    "astralith:eclipsium_ingot",
+    "astralith:genesis_core"
+  ],
+  "result": {
+    "id": "astralith:singularity_ingot"
+  }
+}

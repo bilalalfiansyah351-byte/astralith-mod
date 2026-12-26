@@ -1,0 +1,9 @@
+{
+  "type": "astralith:shrine",
+  "biomes": "#astralith:has_structure/eclipsium",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none",
+  "mode": "end",
+  "ore": "eclipsium_ore"
+}

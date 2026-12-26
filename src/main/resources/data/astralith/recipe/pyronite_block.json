@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": "astralith:pyronite_ingot"
+  },
+  "result": {
+    "id": "astralith:pyronite_block",
+    "count": 1
+  }
+}

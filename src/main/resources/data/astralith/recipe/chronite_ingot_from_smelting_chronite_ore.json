@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": "astralith:chronite_ore",
+  "result": {
+    "id": "astralith:chronite_ingot"
+  },
+  "experience": 3.0,
+  "cookingtime": 200
+}

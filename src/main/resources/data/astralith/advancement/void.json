@@ -1,0 +1,23 @@
+{
+  "display": {
+    "icon": {
+      "id": "astralith:void_ingot"
+    },
+    "title": "Void",
+    "description": "Buat Void Ingot",
+    "frame": "task"
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "astralith:void_ingot"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "astralith:inferno"
+}

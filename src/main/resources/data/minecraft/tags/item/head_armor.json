@@ -1,6 +1,12 @@
 {
   "replace": false,
   "values": [
-    "astralith:astralith_helmet"
+    "astralith:astralith_helmet",
+    "astralith:nebula_helmet",
+    "astralith:inferno_helmet",
+    "astralith:void_helmet",
+    "astralith:celestial_helmet",
+    "astralith:singularity_helmet",
+    "astralith:omnium_helmet"
   ]
 }

@@ -31,6 +31,10 @@ if booted:
                 "place structure astralith:shrine_mountain 8 120 8",
                 "loot spawn 0 120 0 loot astralith:chests/astralith_shrine",
                 "loot spawn 0 120 0 loot minecraft:chests/ancient_city",
+                "locate structure astralith:solarite_site",
+                "place structure astralith:aquarite_site 8 120 8",
+                "execute in minecraft:the_end run locate structure astralith:eclipsium_site",
+                "loot spawn 0 120 0 loot minecraft:entities/wither",
                 "setblock 1 130 1 astralith:astralith_block",
                 "summon minecraft:item 2 130 2 {Item:{id:\"astralith:astralith_sword\",count:1}}"]:
         proc.stdin.write(cmd + "\n")

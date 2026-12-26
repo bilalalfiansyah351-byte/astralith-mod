@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": "astralith:singularity_ingot"
+  },
+  "result": {
+    "id": "astralith:singularity_block",
+    "count": 1
+  }
+}

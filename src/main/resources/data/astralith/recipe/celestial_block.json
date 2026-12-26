@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": "astralith:celestial_ingot"
+  },
+  "result": {
+    "id": "astralith:celestial_block",
+    "count": 1
+  }
+}

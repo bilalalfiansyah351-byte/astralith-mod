@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": "astralith:lunarite_ingot"
+  },
+  "result": {
+    "id": "astralith:lunarite_block",
+    "count": 1
+  }
+}

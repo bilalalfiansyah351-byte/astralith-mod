@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "astralith:gravitite_block"
+  ],
+  "result": {
+    "id": "astralith:gravitite_ingot",
+    "count": 9
+  }
+}

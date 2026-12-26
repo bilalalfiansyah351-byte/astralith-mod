@@ -90,18 +90,18 @@ public final class ModItems {
 		return register(name, Item::new, gear().humanoidArmor(ARMOR, type));
 	}
 
-	private static void blockItem(String name, Block block) {
+	static void blockItem(String name, Block block) {
 		register(name, p -> new BlockItem(block, p), base().useBlockDescriptionPrefix());
 	}
 
-	private static Item register(String name, Function<Item.Properties, Item> factory, Item.Properties properties) {
+	static Item register(String name, Function<Item.Properties, Item> factory, Item.Properties properties) {
 		ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, AstralithMod.id(name));
 		Item item = Registry.register(BuiltInRegistries.ITEM, key, factory.apply(properties.setId(key)));
 		ALL.add(item);
 		return item;
 	}
 
-	private static Item createTemplate(Item.Properties properties) {
+	static Item createTemplate(Item.Properties properties) {
 		return new SmithingTemplateItem(
 				text("applies_to").withStyle(ChatFormatting.BLUE),
 				text("ingredients").withStyle(ChatFormatting.BLUE),

@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": "astralith:raw_fortunite",
+  "result": {
+    "id": "astralith:fortunite_ingot"
+  },
+  "experience": 3.0,
+  "cookingtime": 200
+}

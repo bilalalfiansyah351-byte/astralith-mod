@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": "astralith:fortunite_ingot"
+  },
+  "result": {
+    "id": "astralith:fortunite_block",
+    "count": 1
+  }
+}

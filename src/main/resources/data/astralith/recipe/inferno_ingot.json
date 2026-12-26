@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "astralith:pyronite_ingot",
+    "astralith:bloodstone_ingot",
+    "astralith:voltite_ingot",
+    "astralith:obsidrite_ingot"
+  ],
+  "result": {
+    "id": "astralith:inferno_ingot"
+  }
+}

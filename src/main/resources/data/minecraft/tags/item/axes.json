@@ -1,6 +1,12 @@
 {
   "replace": false,
   "values": [
-    "astralith:astralith_axe"
+    "astralith:astralith_axe",
+    "astralith:nebula_axe",
+    "astralith:inferno_axe",
+    "astralith:void_axe",
+    "astralith:celestial_axe",
+    "astralith:singularity_axe",
+    "astralith:omnium_axe"
   ]
 }

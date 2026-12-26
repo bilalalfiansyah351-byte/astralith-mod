@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "astralith:novaite_ore",
+    "astralith:quasarite_ore",
+    "astralith:eclipsium_ore"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": "astralith:inferno_ingot"
+  },
+  "result": {
+    "id": "astralith:inferno_block",
+    "count": 1
+  }
+}

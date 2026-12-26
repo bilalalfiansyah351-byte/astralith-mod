@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": "astralith:quasarite_ingot"
+  },
+  "result": {
+    "id": "astralith:quasarite_block",
+    "count": 1
+  }
+}

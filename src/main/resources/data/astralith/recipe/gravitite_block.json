@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": "astralith:gravitite_ingot"
+  },
+  "result": {
+    "id": "astralith:gravitite_block",
+    "count": 1
+  }
+}

@@ -3,6 +3,7 @@ package com.astralith;
 import java.util.Set;
 
 import net.fabricmc.fabric.api.loot.v3.LootTableEvents;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.storage.loot.LootPool;
@@ -18,6 +19,18 @@ public final class ModLoot {
 	public static void init() {
 		LootTableEvents.MODIFY.register((key, table, source, registries) -> {
 			Identifier id = key.identifier();
+			if (id.getNamespace().equals("minecraft")) {
+				switch (id.getPath()) {
+					case "chests/ancient_city" -> table.withPool(page("torn_page_1", 0.30F));
+					case "chests/end_city_treasure" -> table.withPool(page("torn_page_2", 0.30F));
+					case "entities/wither" -> {
+						table.withPool(page("torn_page_3", 1.0F));
+						table.withPool(LootPool.lootPool().add(entry(Cosmos.GENESIS_CORE, 1)));
+					}
+					default -> {
+					}
+				}
+			}
 			if (!isEligible(id)) {
 				return;
 			}
@@ -37,6 +50,11 @@ public final class ModLoot {
 					.add(entry(ModItems.LEGGINGS, 1))
 					.add(entry(ModItems.BOOTS, 1)));
 		});
+	}
+
+	private static LootPool.Builder page(String name, float chance) {
+		Item item = BuiltInRegistries.ITEM.getValue(AstralithMod.id(name));
+		return LootPool.lootPool().when(LootItemRandomChanceCondition.randomChance(chance)).add(entry(item, 1));
 	}
 
 	private static boolean isEligible(Identifier id) {

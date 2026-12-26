@@ -1,0 +1,23 @@
+{
+  "display": {
+    "icon": {
+      "id": "astralith:raw_astralith"
+    },
+    "title": "Cosmoforge",
+    "description": "Debu bintang pertama",
+    "frame": "task",
+    "background": "minecraft:gui/advancements/backgrounds/end"
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "astralith:raw_astralith"
+          }
+        ]
+      }
+    }
+  }
+}

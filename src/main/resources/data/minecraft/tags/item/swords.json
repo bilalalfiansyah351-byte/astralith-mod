@@ -1,6 +1,12 @@
 {
   "replace": false,
   "values": [
-    "astralith:astralith_sword"
+    "astralith:astralith_sword",
+    "astralith:nebula_sword",
+    "astralith:inferno_sword",
+    "astralith:void_sword",
+    "astralith:celestial_sword",
+    "astralith:singularity_sword",
+    "astralith:omnium_sword"
   ]
 }

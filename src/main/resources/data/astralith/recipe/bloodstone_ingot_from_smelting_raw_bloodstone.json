@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": "astralith:raw_bloodstone",
+  "result": {
+    "id": "astralith:bloodstone_ingot"
+  },
+  "experience": 3.0,
+  "cookingtime": 200
+}

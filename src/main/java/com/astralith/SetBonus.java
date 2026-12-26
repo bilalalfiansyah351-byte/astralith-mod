@@ -10,7 +10,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.entity.EquipmentSlot;
 
 public final class SetBonus {
 	// Effects are refreshed only when they run low, so Regeneration keeps its normal heal rhythm.
@@ -25,38 +24,42 @@ public final class SetBonus {
 				return;
 			}
 			for (ServerPlayer player : server.getPlayerList().getPlayers()) {
-				boolean fullSet = player.isAlive() && wearsFullSet(player);
-				updateHealth(player, fullSet);
-				if (fullSet) {
-					apply(player, MobEffects.RESISTANCE, 1);
+				int tier = player.isAlive() ? Cosmos.armorTier(player) : -1;
+				updateHealth(player, tier);
+				CosmicPowers.flight(player, tier == Cosmos.OMNIUM);
+				if (tier >= 0) {
+					apply(player, MobEffects.RESISTANCE, tier >= 5 ? 2 : 1);
 					apply(player, MobEffects.FIRE_RESISTANCE, 0);
-					apply(player, MobEffects.REGENERATION, 0);
-					apply(player, MobEffects.SPEED, 0);
+					apply(player, MobEffects.REGENERATION, tier >= 4 ? 1 : 0);
+					apply(player, MobEffects.SPEED, tier >= 3 ? 1 : 0);
+					CosmicPowers.tick(player, tier);
 				}
 			}
 		});
 	}
 
-	private static void updateHealth(ServerPlayer player, boolean fullSet) {
+	// Total max health: tier 0 = 40, +4 per tier, Omnium = 120 (60 hearts).
+	private static double bonusHealth(int tier) {
+		return tier < 0 ? 0.0 : tier == Cosmos.OMNIUM ? 100.0 : 20.0 + tier * 4.0;
+	}
+
+	private static void updateHealth(ServerPlayer player, int tier) {
 		AttributeInstance health = player.getAttribute(Attributes.MAX_HEALTH);
 		if (health == null) {
 			return;
 		}
-		if (fullSet && !health.hasModifier(HEALTH_ID)) {
-			health.addPermanentModifier(new AttributeModifier(HEALTH_ID, 20.0, AttributeModifier.Operation.ADD_VALUE));
-		} else if (!fullSet && health.hasModifier(HEALTH_ID)) {
-			health.removeModifier(HEALTH_ID);
-			if (player.getHealth() > player.getMaxHealth()) {
-				player.setHealth(player.getMaxHealth());
-			}
+		AttributeModifier current = health.getModifier(HEALTH_ID);
+		double wanted = bonusHealth(tier);
+		if (wanted == (current == null ? 0.0 : current.amount())) {
+			return;
 		}
-	}
-
-	private static boolean wearsFullSet(ServerPlayer player) {
-		return player.getItemBySlot(EquipmentSlot.HEAD).is(ModItems.HELMET)
-				&& player.getItemBySlot(EquipmentSlot.CHEST).is(ModItems.CHESTPLATE)
-				&& player.getItemBySlot(EquipmentSlot.LEGS).is(ModItems.LEGGINGS)
-				&& player.getItemBySlot(EquipmentSlot.FEET).is(ModItems.BOOTS);
+		health.removeModifier(HEALTH_ID);
+		if (wanted > 0) {
+			health.addPermanentModifier(new AttributeModifier(HEALTH_ID, wanted, AttributeModifier.Operation.ADD_VALUE));
+		}
+		if (player.getHealth() > player.getMaxHealth()) {
+			player.setHealth(player.getMaxHealth());
+		}
 	}
 
 	private static void apply(ServerPlayer player, Holder<MobEffect> effect, int amplifier) {

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "astralith:astralith_block",
+    "astralith:nebula_block",
+    "astralith:inferno_block",
+    "astralith:void_block",
+    "astralith:celestial_block",
+    "astralith:singularity_block",
+    "astralith:restored_page"
+  ],
+  "result": {
+    "id": "astralith:omnium_ingot",
+    "count": 4
+  }
+}

@@ -4,6 +4,11 @@
     "astralith:astralith_ore",
     "astralith:deepslate_astralith_ore",
     "astralith:nether_astralith_ore",
-    "astralith:astralith_block"
+    "astralith:astralith_block",
+    "#astralith:needs_tier_1",
+    "#astralith:needs_tier_2",
+    "#astralith:needs_tier_3",
+    "#astralith:needs_tier_4",
+    "#astralith:needs_tier_5"
   ]
 }

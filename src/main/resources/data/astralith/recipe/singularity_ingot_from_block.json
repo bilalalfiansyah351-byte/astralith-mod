@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "astralith:singularity_block"
+  ],
+  "result": {
+    "id": "astralith:singularity_ingot",
+    "count": 9
+  }
+}

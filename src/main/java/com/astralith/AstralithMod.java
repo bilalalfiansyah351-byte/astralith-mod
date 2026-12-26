@@ -13,11 +13,14 @@ public class AstralithMod implements ModInitializer {
 	@Override
 	public void onInitialize() {
 		ModBlocks.init();
+		Cosmos.init();
 		ModItems.init();
 		ModWorldgen.init();
 		ModStructures.init();
 		ModLoot.init();
 		SetBonus.init();
 		ModEnchantments.init();
+		OmniumBowItem.init();
+		Progress.init();
 	}
 }

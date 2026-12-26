@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "astralith:inferno_block"
+  ],
+  "result": {
+    "id": "astralith:inferno_ingot",
+    "count": 9
+  }
+}

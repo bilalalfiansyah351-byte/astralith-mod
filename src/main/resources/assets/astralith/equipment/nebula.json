@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "astralith:nebula"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "astralith:nebula"
+      }
+    ]
+  }
+}

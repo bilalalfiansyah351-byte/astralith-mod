@@ -1,0 +1,23 @@
+{
+  "display": {
+    "icon": {
+      "id": "astralith:omnium_ingot"
+    },
+    "title": "Omnium",
+    "description": "Cahaya dari semua cahaya",
+    "frame": "challenge"
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "astralith:omnium_ingot"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "astralith:secret"
+}

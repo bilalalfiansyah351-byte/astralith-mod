@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": "astralith:raw_lunarite",
+  "result": {
+    "id": "astralith:lunarite_ingot"
+  },
+  "experience": 3.0,
+  "cookingtime": 200
+}
