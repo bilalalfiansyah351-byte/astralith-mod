@@ -31,7 +31,7 @@ final class CosmicPowers {
 			player.onUpdateAbilities();
 		} else if (!allowed && granted) {
 			player.setAttached(Progress.FLIGHT, false);
-			if (!player.isCreative() && !player.isSpectator()) {
+			if (player.gameMode.getGameModeForPlayer().isSurvival()) {
 				player.getAbilities().mayfly = false;
 				player.getAbilities().flying = false;
 				player.onUpdateAbilities();
