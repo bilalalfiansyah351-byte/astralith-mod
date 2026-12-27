@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "godarmor",
+  "version": "${version}",
+  "name": "Immortal Armor",
+  "description": "Creative-only armor that makes you immortal.",
+  "license": "All-Rights-Reserved",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.godarmor.GodArmorMod"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.0",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}

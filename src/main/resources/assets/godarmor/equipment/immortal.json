@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "godarmor:immortal"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "godarmor:immortal"
+      }
+    ]
+  }
+}
