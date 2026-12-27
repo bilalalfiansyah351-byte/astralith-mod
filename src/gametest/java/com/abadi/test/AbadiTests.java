@@ -1,5 +1,6 @@
 package com.abadi.test;
 
+import com.abadi.Immortality;
 import com.abadi.ModItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
@@ -64,6 +65,28 @@ public class AbadiTests {
 		player.invulnerableTime = 0;
 		player.hurt(helper.getLevel().damageSources().magic(), 5.0F);
 		helper.assertTrue(player.getHealth() < before, "incomplete set should take damage");
+		helper.succeed();
+	}
+
+	@GameTest(template = "empty")
+	public static void healthAndHungerRefill(GameTestHelper helper) {
+		Player player = helper.makeMockPlayer();
+		player.setHealth(4.0F);
+		player.getFoodData().setFoodLevel(3);
+		player.getFoodData().setSaturation(0.0F);
+		Immortality.restore(player, 0);
+		helper.assertTrue(player.getHealth() == 4.0F && player.getFoodData().getFoodLevel() == 3, "worked without armor");
+
+		equip(player);
+		Immortality.restore(player, 0);
+		helper.assertTrue(player.getHealth() == 5.0F, "health " + player.getHealth());
+		helper.assertTrue(player.getFoodData().getFoodLevel() == 20, "food not full");
+		helper.assertTrue(player.getFoodData().getSaturationLevel() == 20.0F, "saturation not full");
+		for (int time = 1; time <= 100; time++) {
+			Immortality.restore(player, time);
+		}
+		helper.assertTrue(player.getHealth() == player.getMaxHealth(), "health not refilled");
+		helper.assertTrue(player.getActiveEffects().isEmpty(), "got a status effect");
 		helper.succeed();
 	}
 }
