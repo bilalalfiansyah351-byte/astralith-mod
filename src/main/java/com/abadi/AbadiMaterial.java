@@ -1,4 +1,4 @@
-package com.godarmor;
+package com.abadi;
 
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
@@ -6,31 +6,28 @@ import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ArmorMaterial;
 import net.minecraft.world.item.crafting.Ingredient;
 
-public enum ImmortalMaterial implements ArmorMaterial {
+// All protection values are zero: the armor gives no stats, only immortality.
+public enum AbadiMaterial implements ArmorMaterial {
 	INSTANCE;
 
 	@Override
 	public int getDurabilityForType(ArmorItem.Type type) {
-		return 1000;
+		return 1;
 	}
 
 	@Override
 	public int getDefenseForType(ArmorItem.Type type) {
-		return switch (type) {
-			case HELMET, BOOTS -> 10;
-			case CHESTPLATE -> 15;
-			case LEGGINGS -> 12;
-		};
+		return 0;
 	}
 
 	@Override
 	public int getEnchantmentValue() {
-		return 30;
+		return 0;
 	}
 
 	@Override
 	public SoundEvent getEquipSound() {
-		return SoundEvents.ARMOR_EQUIP_NETHERITE;
+		return SoundEvents.ARMOR_EQUIP_GENERIC;
 	}
 
 	@Override
@@ -40,16 +37,16 @@ public enum ImmortalMaterial implements ArmorMaterial {
 
 	@Override
 	public String getName() {
-		return "godarmor:immortal";
+		return "abadi:invisible";
 	}
 
 	@Override
 	public float getToughness() {
-		return 20.0F;
+		return 0.0F;
 	}
 
 	@Override
 	public float getKnockbackResistance() {
-		return 0.25F;
+		return 0.0F;
 	}
 }

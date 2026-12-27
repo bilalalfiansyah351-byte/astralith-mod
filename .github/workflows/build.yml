@@ -1,7 +1,7 @@
 name: build
 on:
   push:
-    branches: [immortal-armor-forge]
+    branches: [abadi-armor-forge]
   workflow_dispatch:
 
 permissions:
@@ -34,7 +34,7 @@ jobs:
         run: gradle runGameTestServer --console=plain 2>&1 | tee logs/gametest.log
       - uses: actions/upload-artifact@v4
         with:
-          name: immortal-armor-forge-jar
+          name: abadi-armor-forge-jar
           path: build/libs/*.jar
       - name: Publish logs and jar
         if: always()
@@ -47,10 +47,10 @@ jobs:
           mkdir -p /tmp/out && cp logs/*.log /tmp/out/ || true
           cp build/libs/*.jar /tmp/out/ 2>/dev/null || true
           printf 'status=%s\ncommit=%s\nrun=%s\n' "$STATUS" "$GITHUB_SHA" "$RUN_URL" > /tmp/out/status.txt
-          git checkout --orphan ci-logs-armor-forge
+          git checkout --orphan ci-logs-abadi
           git rm -rfq --cached .
           cp /tmp/out/* .
           git add -f *.log *.txt
           ls *.jar >/dev/null 2>&1 && git add -f *.jar
           git commit -qm "CI logs: $STATUS"
-          git push -f origin ci-logs-armor-forge
+          git push -f origin ci-logs-abadi

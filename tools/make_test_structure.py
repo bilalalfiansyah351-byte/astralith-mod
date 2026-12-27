@@ -16,6 +16,6 @@ def empty_list(n):
 
 data = (b"\x0a" + name("") + b"\x03" + name("DataVersion") + struct.pack(">i", 3465) + int_list("size", [5, 5, 5])
         + empty_list("palette") + empty_list("blocks") + empty_list("entities") + b"\x00")
-path = pathlib.Path("src/gametest/resources/data/godarmor/structures/empty.nbt")
+path = pathlib.Path("src/gametest/resources/data/abadi/structures/empty.nbt")
 path.parent.mkdir(parents=True, exist_ok=True)
 path.write_bytes(gzip.compress(data))
